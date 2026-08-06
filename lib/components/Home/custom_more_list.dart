@@ -67,16 +67,18 @@ class _CustomMoreListState extends State<CustomMoreList> {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final crossAxisCount = (width / 280).round().clamp(2, 4);
     // 必须是Sliver家族的组件
     return SliverGrid.builder(
       itemCount: widget.recommendList.length,
       gridDelegate:
-          // 网格是两列
+          // 网格根据屏幕宽度调整列数
           SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
+            crossAxisCount: crossAxisCount,
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,
-            mainAxisExtent: MediaQuery.sizeOf(context).width / 2 + 50,
+            mainAxisExtent: width / crossAxisCount + 50,
           ),
       itemBuilder: (BuildContext context, int index) {
         return Padding(

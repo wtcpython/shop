@@ -13,6 +13,14 @@ class CustomCategory extends StatefulWidget {
 class _CustomCategoryState extends State<CustomCategory> {
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final itemCount = widget.categoryList.length;
+    final itemWidth =
+        MediaQuery.orientationOf(context) == Orientation.landscape &&
+            itemCount > 0 &&
+            width > itemCount * 100
+        ? width / itemCount - 20
+        : 80.0;
     return SizedBox(
       height: 100,
       child: ListView.builder(
@@ -23,7 +31,7 @@ class _CustomCategoryState extends State<CustomCategory> {
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: 10),
             child: SizedBox(
-              width: 80,
+              width: itemWidth,
               height: 100,
               child: AdaptiveButton.child(
                 onPressed: () {},
