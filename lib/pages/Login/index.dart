@@ -1,3 +1,4 @@
+import 'package:adaptive_platform_ui/adaptive_platform_ui.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,7 +23,7 @@ class _LoginPageState extends State<LoginPage> {
   final UserController _userController = Get.find();
   // 用户账号Widget
   Widget _buildPhoneTextField() {
-    return TextFormField(
+    return AdaptiveTextFormField(
       validator: (value) {
         if (value == null || value.isEmpty) {
           return '手机号不能为空';
@@ -34,22 +35,13 @@ class _LoginPageState extends State<LoginPage> {
         return null;
       },
       controller: _phoneController,
-      decoration: InputDecoration(
-        contentPadding: EdgeInsets.only(left: 20), // 内容内边距
-        hintText: "请输入账号",
-        fillColor: const Color.fromRGBO(243, 243, 243, 1),
-        filled: true,
-        border: OutlineInputBorder(
-          borderSide: BorderSide.none,
-          borderRadius: BorderRadius.circular(25),
-        ),
-      ),
+      placeholder: "请输入账号",
     );
   }
 
   // 用户密码Widget
   Widget _buildCodeTextField() {
-    return TextFormField(
+    return AdaptiveTextFormField(
       validator: (value) {
         if (value == null || value.isEmpty) {
           return '密码不能为空';
@@ -62,16 +54,7 @@ class _LoginPageState extends State<LoginPage> {
       },
       controller: _codeController,
       obscureText: true,
-      decoration: InputDecoration(
-        contentPadding: EdgeInsets.only(left: 20), // 内容内边距
-        hintText: "请输入密码",
-        fillColor: const Color.fromRGBO(243, 243, 243, 1),
-        filled: true,
-        border: OutlineInputBorder(
-          borderSide: BorderSide.none,
-          borderRadius: BorderRadius.circular(25),
-        ),
-      ),
+      placeholder: "请输入密码",
     );
   }
 
@@ -101,8 +84,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget _buildLoginButton() {
     return SizedBox(
       width: double.infinity,
-      height: 50,
-      child: ElevatedButton(
+      child: AdaptiveButton(
         onPressed: () {
           if (_key.currentState?.validate() ?? false) {
             // 检查是否勾选协议
@@ -113,13 +95,7 @@ class _LoginPageState extends State<LoginPage> {
             }
           }
         },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.black,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(25),
-          ),
-        ),
-        child: Text("登录", style: TextStyle(fontSize: 18, color: Colors.white)),
+        label: "登录",
       ),
     );
   }
@@ -129,21 +105,12 @@ class _LoginPageState extends State<LoginPage> {
   Widget _buildCheckbox() {
     return Row(
       children: [
-        // 设置勾选为圆角
-        Checkbox(
+        Checkbox.adaptive(
           value: _isChecked,
-          activeColor: Colors.black,
-          checkColor: Colors.white,
           onChanged: (bool? value) {
             _isChecked = value ?? false;
             setState(() {});
           },
-          // 设置形状
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10), // 圆角大小
-          ),
-          // 可选：设置边框
-          side: BorderSide(color: Colors.grey, width: 2.0),
         ),
         Text.rich(
           TextSpan(
@@ -191,29 +158,27 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("登录", style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.white,
-      ),
-      body: Form(
-        key: _key,
-        child: Container(
-          padding: EdgeInsets.all(30),
-          color: Colors.white,
-          child: Column(
-            children: [
-              SizedBox(height: 20),
-              _buildHeader(),
-              SizedBox(height: 30),
-              _buildPhoneTextField(),
-              SizedBox(height: 20),
-              _buildCodeTextField(),
-              SizedBox(height: 20),
-              _buildCheckbox(),
-              SizedBox(height: 20),
-              _buildLoginButton(),
-            ],
+    return AdaptiveScaffold(
+      appBar: AdaptiveAppBar(title: "登录"),
+      body: SafeArea(
+        child: Form(
+          key: _key,
+          child: Container(
+            padding: EdgeInsets.all(30),
+            child: Column(
+              children: [
+                SizedBox(height: 20),
+                _buildHeader(),
+                SizedBox(height: 30),
+                _buildPhoneTextField(),
+                SizedBox(height: 20),
+                _buildCodeTextField(),
+                SizedBox(height: 20),
+                _buildCheckbox(),
+                SizedBox(height: 20),
+                _buildLoginButton(),
+              ],
+            ),
           ),
         ),
       ),

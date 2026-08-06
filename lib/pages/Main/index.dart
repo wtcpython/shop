@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:adaptive_platform_ui/adaptive_platform_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:shop/api/user.dart';
 import 'package:shop/pages/Cart/index.dart';
@@ -41,16 +42,12 @@ class _MainPageState extends State<MainPage> {
 
   int _currentIndex = 0;
 
-  List<BottomNavigationBarItem> _getTabBarWidgets() {
+  List<AdaptiveNavigationDestination> _getTabBarWidgets() {
     return List.generate(_tabList.length, (int index) {
-      return BottomNavigationBarItem(
-        icon: Image.asset(_tabList[index]["icon"]!, width: 30, height: 30),
-        activeIcon: Image.asset(
-          _tabList[index]["active_icon"]!,
-          width: 30,
-          height: 30,
-        ),
-        label: _tabList[index]["text"],
+      return AdaptiveNavigationDestination(
+        icon: AssetImage(_tabList[index]["icon"]!),
+        selectedIcon: AssetImage(_tabList[index]["active_icon"]!),
+        label: _tabList[index]["text"]!,
       );
     });
   }
@@ -77,19 +74,16 @@ class _MainPageState extends State<MainPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AdaptiveScaffold(
+      minimizeBehavior: TabBarMinimizeBehavior.never,
       body: IndexedStack(index: _currentIndex, children: _getChildren()),
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: AdaptiveBottomNavigationBar(
         items: _getTabBarWidgets(),
-        currentIndex: _currentIndex,
+        selectedIndex: _currentIndex,
         onTap: (int index) {
           _currentIndex = index;
           setState(() {});
         },
-        selectedItemColor: Colors.black,
-        unselectedItemColor: Colors.black,
-        showUnselectedLabels: true,
-        type: BottomNavigationBarType.fixed,
       ),
     );
   }

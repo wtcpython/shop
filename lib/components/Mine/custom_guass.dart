@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:adaptive_platform_ui/adaptive_platform_ui.dart';
+import 'package:flutter/widgets.dart';
 
 class CustomGuass extends SliverPersistentHeaderDelegate {
   @override
@@ -7,10 +8,10 @@ class CustomGuass extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    return Container(
-      alignment: Alignment.center,
-      color: Colors.white,
-      child: Text("猜你喜欢", style: TextStyle(fontSize: 20)),
+    return AdaptiveBlurView(
+      child: Center(
+        child: Text("猜你喜欢", style: TextStyle(fontSize: 20)),
+      ),
     );
   }
 

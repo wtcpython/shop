@@ -38,6 +38,7 @@ dependencies:
   dio: ^5.11.0
   get: ^4.7.3
   shared_preferences: ^2.5.5
+  adaptive_platform_ui: ^0.1.111
 dev_dependencies:
   flutter_test:
     sdk: flutter

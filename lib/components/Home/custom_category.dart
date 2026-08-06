@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:adaptive_platform_ui/adaptive_platform_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shop/viewmodels/home.dart';
 
 class CustomCategory extends StatefulWidget {
@@ -19,21 +20,22 @@ class _CustomCategoryState extends State<CustomCategory> {
         itemCount: widget.categoryList.length,
         itemBuilder: (BuildContext context, int index) {
           final category = widget.categoryList[index];
-          return Container(
-            alignment: Alignment.center,
-            width: 80,
-            height: 100,
-            decoration: BoxDecoration(
-              color: const Color.fromARGB(255, 231, 232, 234),
-              borderRadius: BorderRadius.circular(40),
-            ),
-            margin: EdgeInsets.symmetric(horizontal: 10),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.network(category.picture, width: 40, height: 40),
-                Text(category.name, style: TextStyle(color: Colors.black)),
-              ],
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 10),
+            child: SizedBox(
+              width: 80,
+              height: 100,
+              child: AdaptiveButton.child(
+                onPressed: () {},
+                style: AdaptiveButtonStyle.tinted,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.network(category.picture, width: 40, height: 40),
+                    Text(category.name),
+                  ],
+                ),
+              ),
             ),
           );
         },

@@ -36,7 +36,7 @@ class _CustomMoreListState extends State<CustomMoreList> {
             widget.recommendList[index].name,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.black, fontSize: 14),
+            style: TextStyle(fontSize: 14),
           ),
         ),
         SizedBox(height: 6),
@@ -49,7 +49,6 @@ class _CustomMoreListState extends State<CustomMoreList> {
                 TextSpan(
                   text: "¥${widget.recommendList[index].price}",
                   style: TextStyle(
-                    color: Colors.black,
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                   ),
@@ -77,7 +76,7 @@ class _CustomMoreListState extends State<CustomMoreList> {
             crossAxisCount: 2,
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,
-            childAspectRatio: 0.7,
+            mainAxisExtent: MediaQuery.sizeOf(context).width / 2 + 50,
           ),
       itemBuilder: (BuildContext context, int index) {
         return Padding(

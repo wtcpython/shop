@@ -1,4 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:adaptive_platform_ui/adaptive_platform_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:shop/viewmodels/home.dart';
 
@@ -44,18 +45,10 @@ class _CustomSliderState extends State<CustomSlider> {
       right: 0,
       child: Padding(
         padding: EdgeInsets.all(10),
-        child: Container(
-          alignment: Alignment.centerLeft,
-          padding: EdgeInsets.symmetric(horizontal: 40),
-          height: 50,
-          decoration: BoxDecoration(
-            color: const Color.fromRGBO(0, 0, 0, 0.4),
-            borderRadius: BorderRadius.circular(25),
-          ),
-          child: Text(
-            "搜索",
-            style: TextStyle(color: Colors.white, fontSize: 16),
-          ),
+        child: AdaptiveTextField(
+          placeholder: "搜索",
+          prefixIcon: Icon(Icons.search),
+          textInputAction: TextInputAction.search,
         ),
       ),
     );

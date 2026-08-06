@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class CartView extends StatefulWidget {
   const CartView({super.key});

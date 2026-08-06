@@ -1,3 +1,4 @@
+import 'package:adaptive_platform_ui/adaptive_platform_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shop/api/mine.dart';
@@ -19,51 +20,36 @@ class _MineViewState extends State<MineView> {
   final UserController _userController = Get.find();
 
   Widget _getLogout() {
-    return Expanded(
-      child: GestureDetector(
-        onTap: () {
-          showDialog(
-            context: context,
-            builder: (context) {
-              return AlertDialog(
-                title: Text("提示"),
-                content: Text("确定要退出登录吗？"),
-                actions: [
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    child: Text("取消"),
-                  ),
-                  TextButton(
-                    onPressed: () async {
-                      await tokenManager.removeToken();
-                      _userController.updateUserInfo(UserInfo.fromJSON({}));
-                      if (context.mounted) {
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: Text("确定"),
-                  ),
-                ],
-              );
-            },
-          );
-        },
-        child: Text("退出", textAlign: TextAlign.end),
-      ),
+    return AdaptiveButton(
+      label: "退出",
+      style: AdaptiveButtonStyle.bordered,
+      minSize: const Size(64, 36),
+      onPressed: () {
+        AdaptiveAlertDialog.show(
+          context: context,
+          title: "提示",
+          message: "确定要退出登录吗？",
+          actions: [
+            AlertAction(
+              title: "取消",
+              style: AlertActionStyle.cancel,
+              onPressed: () {},
+            ),
+            AlertAction(
+              title: "确定",
+              onPressed: () async {
+                await tokenManager.removeToken();
+                _userController.updateUserInfo(UserInfo.fromJSON({}));
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 
   Widget _buildHeader() {
     return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [const Color(0xFFFFF2E8), const Color(0xFFFDF6F1)],
-        ),
-      ),
       padding: const EdgeInsets.only(left: 20, right: 40, top: 80, bottom: 20),
       child: Row(
         children: [
@@ -117,15 +103,11 @@ class _MineViewState extends State<MineView> {
 
   Widget _buildVipCard() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.zero,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
           color: const Color.fromARGB(255, 239, 197, 153),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(10),
-            topRight: Radius.circular(10),
-          ),
         ),
         child: Row(
           children: [
@@ -140,17 +122,18 @@ class _MineViewState extends State<MineView> {
                 ),
               ),
             ),
-            TextButton(
+            AdaptiveButton.child(
               onPressed: () {},
-              style: TextButton.styleFrom(
-                backgroundColor: const Color.fromRGBO(126, 43, 26, 1),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
+              color: const Color.fromRGBO(126, 43, 26, 1),
+              padding: EdgeInsets.zero,
+              borderRadius: BorderRadius.circular(18),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Text(
+                  '立即开通',
+                  style: TextStyle(fontSize: 12, color: Colors.white),
                 ),
               ),
-              child: const Text('立即开通', style: TextStyle(fontSize: 12)),
             ),
           ],
         ),
@@ -171,13 +154,9 @@ class _MineViewState extends State<MineView> {
     }
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.zero,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
-        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
@@ -197,25 +176,15 @@ class _MineViewState extends State<MineView> {
         children: [
           Image.asset(pic, width: 30, height: 30, fit: BoxFit.cover),
           const SizedBox(height: 6),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 12, color: Colors.black),
-          ),
+          Text(label, style: const TextStyle(fontSize: 12)),
         ],
       );
     }
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Card(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        elevation: 2,
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(10),
-          ),
-
+    return AdaptiveFormSection.insetGrouped(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      children: [
+        Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,7 +207,7 @@ class _MineViewState extends State<MineView> {
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 
@@ -285,8 +254,15 @@ class _MineViewState extends State<MineView> {
       controller: _controller,
       slivers: [
         SliverToBoxAdapter(child: _buildHeader()),
-        SliverToBoxAdapter(child: _buildVipCard()),
-        SliverToBoxAdapter(child: _buildQuickActions()),
+        SliverToBoxAdapter(
+          child: AdaptiveFormSection.insetGrouped(
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            clipBehavior: Clip.antiAlias,
+            children: [
+              Column(children: [_buildVipCard(), _buildQuickActions()]),
+            ],
+          ),
+        ),
         SliverToBoxAdapter(child: _buildOrderModule()),
         SliverPersistentHeader(delegate: CustomGuass(), pinned: true),
         CustomMoreList(recommendList: _list),

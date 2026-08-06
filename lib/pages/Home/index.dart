@@ -5,7 +5,6 @@ import 'package:shop/components/Home/custom_hot.dart';
 import 'package:shop/components/Home/custom_more_list.dart';
 import 'package:shop/components/Home/custom_slider.dart';
 import 'package:shop/components/Home/custom_suggestion.dart';
-import 'package:shop/utils/toast.dart';
 import 'package:shop/viewmodels/home.dart';
 
 class HomeView extends StatefulWidget {
@@ -149,7 +148,6 @@ class _HomeViewState extends State<HomeView> {
       _getRecommendList(),
     ]);
     if (!mounted) return;
-    Toast.showToast(context, "刷新成功");
     _paddingTop = 0;
     setState(() {});
   }
@@ -162,7 +160,7 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       key: _key,
       onRefresh: _onRefresh,
       child: AnimatedContainer(

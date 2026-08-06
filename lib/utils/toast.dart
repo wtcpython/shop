@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:adaptive_platform_ui/adaptive_platform_ui.dart';
+import 'package:flutter/widgets.dart';
 
 class Toast {
   static bool showLoading = false;
@@ -8,16 +9,10 @@ class Toast {
     Future.delayed(Duration(seconds: 3), () {
       showLoading = false;
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        width: 180,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(40),
-        ),
-        behavior: SnackBarBehavior.floating,
-        duration: Duration(seconds: 3),
-        content: Text(message ?? "加载成功", textAlign: TextAlign.center),
-      ),
+    AdaptiveSnackBar.show(
+      context,
+      message: message ?? "加载成功",
+      duration: const Duration(seconds: 3),
     );
   }
 }
