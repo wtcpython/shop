@@ -39,6 +39,8 @@ dependencies:
   get: ^4.7.3
   shared_preferences: ^2.5.5
   adaptive_platform_ui: ^0.1.111
+  flutter_localizations:
+    sdk: flutter
 dev_dependencies:
   flutter_test:
     sdk: flutter
